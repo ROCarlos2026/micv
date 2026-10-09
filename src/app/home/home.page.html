@@ -366,10 +366,10 @@
     <div class="section-container">
       <div class="section-header animate-on-scroll">
         <span class="section-tag"
-          >{{ lang === 'en' ? 'EDUCATION' : 'EDUCACIÓN' }}</span
+          >{{ lang === 'en' ? 'EDUCATION & CERTIFICATIONS' : 'FORMACIÓN Y CERTIFICACIONES' }}</span
         >
         <h2 class="section-title">
-          {{ lang === 'en' ? 'Academic Background' : 'Formación Académica' }}
+          {{ lang === 'en' ? 'Academic Background & Certifications' : 'Formación Académica y Certificaciones' }}
         </h2>
       </div>
 
@@ -397,6 +397,35 @@
             Nacional de México' }}
           </p>
         </div>
+        <article class="edu-card certificate-card animate-on-scroll stagger-3">
+          <div class="edu-year">13 JUN 2026</div>
+          <h3>
+            {{ lang === 'en' ? 'Cambridge English B1 Preliminary' : 'Cambridge English Preliminary - Nivel B1' }}
+          </h3>
+          <p class="edu-school">
+            {{ lang === 'en' ? 'CEFR level B1 | Overall score 141' : 'Nivel MCER B1 | Puntuacion global 141' }}
+          </p>
+          <dl class="certificate-scores">
+            <div><dt>{{ lang === 'en' ? 'Reading' : 'Lectura' }}</dt><dd>147</dd></div>
+            <div><dt>{{ lang === 'en' ? 'Writing' : 'Escritura' }}</dt><dd>145</dd></div>
+            <div><dt>{{ lang === 'en' ? 'Listening' : 'Comprension auditiva' }}</dt><dd>121</dd></div>
+            <div><dt>{{ lang === 'en' ? 'Speaking' : 'Expresion oral' }}</dt><dd>151</dd></div>
+          </dl>
+          <a
+            class="certificate-link"
+            href="assets/certificado.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="lang === 'en' ? 'Open Cambridge B1 certificate' : 'Abrir certificado Cambridge B1'"
+          >
+            <img
+              class="certificate-image"
+              src="assets/certificado.png"
+              [alt]="lang === 'en' ? 'Cambridge English certificate, CEFR B1' : 'Certificado Cambridge English, nivel MCER B1'"
+            />
+            <span>{{ lang === 'en' ? 'View certificate' : 'Ver certificado' }}</span>
+          </a>
+        </article>
       </div>
     </div>
   </section>
@@ -466,7 +495,7 @@
           >🇲🇽 {{ lang === 'en' ? 'Spanish - Native' : 'Español - Nativo'
           }}</span
         >
-        <span>🇺🇸 {{ lang === 'en' ? 'English - B1' : 'Inglés - B1' }}</span>
+        <span>🇺🇸 {{ lang === 'en' ? 'English - Cambridge B1' : 'Inglés - Cambridge B1' }}</span>
       </div>
     </div>
   </footer>

@@ -15,17 +15,17 @@ export class HomePage implements OnInit, AfterViewInit {
   experiences = [
     {
       id: 'minsait-telcel',
-      period: '08/2025 — Presente',
-      periodEn: '08/2025 — Present',
-      title: 'Lead Front-End Portal Registro Biométrico',
-      titleEn: 'Lead Front-End Biometric Registration Portal',
-      company: 'Minsait - Telcel',
+      period: '08/2025 — 10/2026',
+      periodEn: '08/2025 — 10/2026',
+      title: 'Líder Técnico Front-End - Portal de Registro Biométrico',
+      titleEn: 'Lead Technical Front-End - Biometric Registration Portal',
+      company: 'Indra (Minsait) - Telcel',
       description:
         'Configuración y lanzamiento de proyecto Angular v20 con arquitectura Atomic Design para estructura front-end escalable.',
       descriptionEn:
         'Configured and launched Angular v20 project using Atomic Design architecture for scalable front-end application structure.',
       tags: ['Angular v20', 'TypeScript', 'Signals', 'RxJS', 'Nginx'],
-      logo: 'assets/empresas/telcel.png',
+      logo: 'assets/indra-logo.png',
     },
     {
       id: 'santander-loyalty',

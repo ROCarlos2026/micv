@@ -2,9 +2,9 @@
 
 export const EXPERIENCIAS: any = {
   'minsait-telcel': {
-    titulo: 'Minsait - Telcel / Portal Registro Biométrico',
-    periodo: '08/2025 — Presente',
-    cargo: 'LEAD FRONT-END DEVELOPER',
+    titulo: 'Indra (Minsait) - Telcel / Portal de Registro Biométrico',
+    periodo: '08/2025 — 10/2026',
+    cargo: 'LÍDER TÉCNICO FRONT-END',
     tecnologiasResumen: 'Angular v20, TypeScript, Signals, RxJS, Nginx',
     descripcionGeneral: `Configuración y lanzamiento de proyecto Angular v20 utilizando arquitectura Atomic Design para una estructura front-end escalable. Desarrollo de componentes reutilizables, interfaces, servicios, constantes, pipes, rutas y módulos compartidos para asegurar modularidad y mantenibilidad.`,
     bullets: [
@@ -21,7 +21,7 @@ export const EXPERIENCIAS: any = {
     tecnologiasFinales:
       'Angular v20, HTML5, CSS3, TypeScript, RxJS, Signals, Nginx, Veracode, SCSS.',
     icono: 'business-outline',
-    logo: 'assets/empresas/telcel.png',
+    logo: 'assets/indra-logo.png',
   },
   'santander-loyalty': {
     titulo: 'Santander / Loyalty Platform',
