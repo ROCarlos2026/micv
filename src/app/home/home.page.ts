@@ -25,7 +25,7 @@ export class HomePage implements OnInit, AfterViewInit {
       descriptionEn:
         'Configured and launched Angular v20 project using Atomic Design architecture for scalable front-end application structure.',
       tags: ['Angular v20', 'TypeScript', 'Signals', 'RxJS', 'Nginx'],
-      logo: 'assets/indra-logo.png',
+      logo: 'assets/minsait-logo.png',
     },
     {
       id: 'santander-loyalty',
