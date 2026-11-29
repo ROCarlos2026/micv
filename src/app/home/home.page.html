@@ -7,496 +7,509 @@
       <div class="nav-links">
         <a (click)="scrollTo('about')"
           >{{ lang === 'en' ? 'About' : 'Acerca' }}</a
-        >
-        <a (click)="scrollTo('experience')"
-          >{{ lang === 'en' ? 'Experience' : 'Experiencia' }}</a
-        >
-        <a (click)="scrollTo('skills')"
-          >{{ lang === 'en' ? 'Skills' : 'Habilidades' }}</a
-        >
-        <a (click)="scrollTo('contact')"
-          >{{ lang === 'en' ? 'Contact' : 'Contacto' }}</a
-        >
-      </div>
-      <div class="nav-actions">
-        <button class="lang-toggle" (click)="toggleLang()">
-          {{ lang === 'en' ? 'ES' : 'EN' }}
-        </button>
-        <button class="theme-toggle" (click)="toggleTheme()">
-          <ion-icon
-            [name]="darkMode ? 'sunny-outline' : 'moon-outline'"
-          ></ion-icon>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <section class="hero-section" id="hero">
-    <div class="hero-bg">
-      <div class="gradient-orb orb-1"></div>
-      <div class="gradient-orb orb-2"></div>
-      <div class="gradient-orb orb-3"></div>
-      <div class="grid-overlay"></div>
-    </div>
-
-    <div class="hero-content">
-      <div class="hero-badge animate-on-scroll">
-        <span class="badge-dot"></span>
-        {{ lang === 'en' ? 'Available for new opportunities' : 'Disponible para
-        nuevas oportunidades' }}
-      </div>
-
-      <div class="hero-photo animate-on-scroll stagger-1">
-        <div class="photo-ring"></div>
-        <img src="assets/roberto.jpg" alt="Roberto Carlos Pineda Tabarez" />
-      </div>
-
-      <h1 class="hero-title animate-on-scroll stagger-2">
-        <span class="hero-greeting"
-          >{{ lang === 'en' ? "Hello, I'm" : 'Hola, soy' }}</span
-        >
-        <span class="hero-name">Roberto Carlos</span>
-        <span class="hero-name">Pineda Tabarez</span>
-      </h1>
-
-      <p class="hero-subtitle animate-on-scroll stagger-3">
-        <span class="typed-text">Lead Front-End Developer</span>
-      </p>
-
-      <p class="hero-description animate-on-scroll stagger-4">
-        {{ lang === 'en' ? '10+ years crafting scalable architectures with
-        Angular & TypeScript. Expert in building high-performance applications
-        with cutting-edge technology.' : '10+ años creando arquitecturas
-        escalables con Angular y TypeScript. Experto en aplicaciones de alto
-        rendimiento con tecnología de vanguardia.' }}
-      </p>
-
-      <div class="hero-stats animate-on-scroll stagger-5">
-        <div class="stat">
-          <span class="stat-number">10+</span>
-          <span class="stat-label"
-            >{{ lang === 'en' ? 'Years Experience' : 'Años de Experiencia'
-            }}</span
           >
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-number">7+</span>
-          <span class="stat-label"
-            >{{ lang === 'en' ? 'Angular Specialist' : 'Especialista Angular'
-            }}</span
-          >
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-number">100%</span>
-          <span class="stat-label"
-            >{{ lang === 'en' ? 'Security Compliance' : 'Seguridad Veracode'
-            }}</span
-          >
-        </div>
-      </div>
-
-      <div class="hero-cta animate-on-scroll stagger-6">
-        <button class="btn-primary" (click)="scrollTo('experience')">
-          {{ lang === 'en' ? 'View My Work' : 'Ver Mi Trabajo' }}
-          <ion-icon name="arrow-forward-outline"></ion-icon>
-        </button>
-        <button class="btn-secondary" (click)="downloadPDF()">
-          <ion-icon name="document-outline"></ion-icon>
-          {{ lang === 'en' ? 'Download CV' : 'Descargar CV' }}
-        </button>
-      </div>
-    </div>
-
-    <div class="scroll-indicator animate-on-scroll stagger-6">
-      <div class="mouse">
-        <div class="wheel"></div>
-      </div>
-      <span
-        >{{ lang === 'en' ? 'Scroll to explore' : 'Desliza para explorar'
-        }}</span
-      >
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section class="section about-section" id="about">
-    <div class="section-container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-tag"
-          >{{ lang === 'en' ? 'ABOUT ME' : 'SOBRE MÍ' }}</span
-        >
-        <h2 class="section-title">
-          {{ lang === 'en' ? 'Building the future of web' : 'Construyendo el
-          futuro de la web' }}
-        </h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-text animate-on-scroll stagger-1">
-          <p class="about-lead">
-            {{ lang === 'en' ? 'Lead Front-End Developer with 10+ years of
-            experience in software development and 7+ years specializing in
-            Angular and TypeScript.' : 'Desarrollador Front-End Lead con 10+
-            años de experiencia en desarrollo de software y 7+ años
-            especializado en Angular y TypeScript.' }}
-          </p>
-          <p>
-            {{ lang === 'en' ? 'Expert in building scalable architectures with
-            Angular v20, utilizing Signals and RxJS for high-performance
-            reactivity. Proven track record leading distributed teams, achieving
-            100% Veracode security compliance, and ensuring zero-downtime
-            releases.' : 'Experto en construir arquitecturas escalables con
-            Angular v20, utilizando Signals y RxJS para reactividad de alto
-            rendimiento. Historial probado liderando equipos distribuidos,
-            logrando 100% de cumplimiento de seguridad Veracode y asegurando
-            releases sin downtime.' }}
-          </p>
-          <p>
-            {{ lang === 'en' ? 'Dedicated to delivering high-quality web
-            applications aligned with business growth and fast-paced release
-            cycles.' : 'Dedicado a entregar aplicaciones web de alta calidad
-            alineadas con el crecimiento del negocio y ciclos de liberación
-            ágiles.' }}
-          </p>
-        </div>
-
-        <div class="about-highlights animate-on-scroll stagger-2">
-          <div class="highlight-card">
-            <div class="highlight-icon">
-              <ion-icon name="shield-checkmark-outline"></ion-icon>
-            </div>
-            <h4>
-              {{ lang === 'en' ? 'Security First' : 'Seguridad Primero' }}
-            </h4>
-            <p>
-              {{ lang === 'en' ? '100% Veracode compliance' : '100% cumplimiento
-              Veracode' }}
-            </p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">
-              <ion-icon name="rocket-outline"></ion-icon>
-            </div>
-            <h4>{{ lang === 'en' ? 'Zero Downtime' : 'Cero Downtime' }}</h4>
-            <p>
-              {{ lang === 'en' ? 'Seamless deployments' : 'Deploys sin
-              interrupciones' }}
-            </p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">
-              <ion-icon name="people-outline"></ion-icon>
-            </div>
-            <h4>{{ lang === 'en' ? 'Team Lead' : 'Líder de Equipo' }}</h4>
-            <p>
-              {{ lang === 'en' ? 'Distributed teams' : 'Equipos distribuidos' }}
-            </p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">
-              <ion-icon name="layers-outline"></ion-icon>
-            </div>
-            <h4>{{ lang === 'en' ? 'Atomic Design' : 'Diseño Atómico' }}</h4>
-            <p>
-              {{ lang === 'en' ? 'Scalable architecture' : 'Arquitectura
-              escalable' }}
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience Section -->
-  <section class="section experience-section" id="experience">
-    <div class="section-container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-tag"
-          >{{ lang === 'en' ? 'CAREER' : 'CARRERA' }}</span
-        >
-        <h2 class="section-title">
-          {{ lang === 'en' ? 'Work Experience' : 'Experiencia Profesional' }}
-        </h2>
-      </div>
-
-      <div class="timeline">
-        <div
-          class="timeline-item animate-on-scroll"
-          *ngFor="let exp of experiences; let i = index"
-          [class]="'stagger-' + (i % 6 + 1)"
-        >
-          <div class="timeline-marker">
-            <div class="marker-dot"></div>
-            <div class="marker-line"></div>
-          </div>
-          <div class="timeline-card" (click)="navigateToDetail(exp.id)">
-            <div class="card-header">
-              <div class="card-period">
-                {{ lang === 'en' ? exp.periodEn : exp.period }}
+          <a (click)="scrollTo('experience')"
+            >{{ lang === 'en' ? 'Experience' : 'Experiencia' }}</a
+            >
+            <a (click)="scrollTo('skills')"
+              >{{ lang === 'en' ? 'Skills' : 'Habilidades' }}</a
+              >
+              <a (click)="scrollTo('contact')"
+                >{{ lang === 'en' ? 'Contact' : 'Contacto' }}</a
+                >
               </div>
-              <div class="card-company-logo" *ngIf="exp.logo">
-                <img [src]="exp.logo" [alt]="exp.company" />
+              <div class="nav-actions">
+                <button class="lang-toggle" (click)="toggleLang()">
+                  {{ lang === 'en' ? 'ES' : 'EN' }}
+                </button>
+                <button class="theme-toggle" (click)="toggleTheme()">
+                  <ion-icon
+                    [name]="darkMode ? 'sunny-outline' : 'moon-outline'"
+                  ></ion-icon>
+                </button>
               </div>
             </div>
-            <h3 class="card-title">
-              {{ lang === 'en' ? exp.titleEn : exp.title }}
-            </h3>
-            <h4 class="card-company">{{ exp.company }}</h4>
-            <p class="card-description">
-              {{ lang === 'en' ? exp.descriptionEn : exp.description }}
-            </p>
-            <div class="card-tags">
-              <span class="tag" *ngFor="let tag of exp.tags">{{ tag }}</span>
+          </nav>
+
+          <!-- Hero Section -->
+          <section class="hero-section" id="hero">
+            <div class="hero-bg">
+              <div class="gradient-orb orb-1"></div>
+              <div class="gradient-orb orb-2"></div>
+              <div class="gradient-orb orb-3"></div>
+              <div class="grid-overlay"></div>
             </div>
-            <div class="card-arrow">
-              <ion-icon name="arrow-forward-outline"></ion-icon>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Skills Section -->
-  <section class="section skills-section" id="skills">
-    <div class="section-container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-tag"
-          >{{ lang === 'en' ? 'EXPERTISE' : 'EXPERTISE' }}</span
-        >
-        <h2 class="section-title">
-          {{ lang === 'en' ? 'Technical Skills' : 'Habilidades Técnicas' }}
-        </h2>
-      </div>
-
-      <div class="skills-grid">
-        <!-- Programming -->
-        <div class="skill-category animate-on-scroll stagger-1">
-          <h3 class="category-title">
-            <ion-icon name="code-slash-outline"></ion-icon>
-            {{ lang === 'en' ? 'Languages & Frameworks' : 'Lenguajes y
-            Frameworks' }}
-          </h3>
-          <div class="skill-bars">
-            <div class="skill-bar-item" *ngFor="let skill of programmingSkills">
-              <div class="skill-info">
-                <span class="skill-name">{{ skill.name }}</span>
-                <span class="skill-level">{{ skill.level }}%</span>
+            <div class="hero-content">
+              <div class="hero-badge animate-on-scroll">
+                <span class="badge-dot"></span>
+                {{ lang === 'en' ? 'Available for new opportunities' : 'Disponible para
+                nuevas oportunidades' }}
               </div>
-              <div class="skill-bar">
-                <div
-                  class="skill-fill"
-                  [style.width.%]="skill.level"
-                  [style.--delay]="skill.delay"
-                ></div>
+
+              <div class="hero-photo animate-on-scroll stagger-1">
+                <div class="photo-ring"></div>
+                <img src="assets/roberto.jpg" alt="Roberto Carlos Pineda Tabarez" />
               </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Tools -->
-        <div class="skill-category animate-on-scroll stagger-2">
-          <h3 class="category-title">
-            <ion-icon name="construct-outline"></ion-icon>
-            {{ lang === 'en' ? 'Tools & Platforms' : 'Herramientas y
-            Plataformas' }}
-          </h3>
-          <div class="skill-bars">
-            <div class="skill-bar-item" *ngFor="let skill of toolsSkills">
-              <div class="skill-info">
-                <span class="skill-name">{{ skill.name }}</span>
-                <span class="skill-level">{{ skill.level }}%</span>
-              </div>
-              <div class="skill-bar">
-                <div
-                  class="skill-fill"
-                  [style.width.%]="skill.level"
-                  [style.--delay]="skill.delay"
-                ></div>
-              </div>
-            </div>
-          </div>
-        </div>
+              <h1 class="hero-title animate-on-scroll stagger-2">
+                <span class="hero-greeting"
+                  >{{ lang === 'en' ? "Hello, I'm" : 'Hola, soy' }}</span
+                  >
+                  <span class="hero-name">Roberto Carlos</span>
+                  <span class="hero-name">Pineda Tabarez</span>
+                </h1>
 
-        <!-- Databases -->
-        <div class="skill-category animate-on-scroll stagger-3">
-          <h3 class="category-title">
-            <ion-icon name="server-outline"></ion-icon>
-            {{ lang === 'en' ? 'Databases' : 'Bases de Datos' }}
-          </h3>
-          <div class="skill-bars">
-            <div class="skill-bar-item" *ngFor="let skill of databaseSkills">
-              <div class="skill-info">
-                <span class="skill-name">{{ skill.name }}</span>
-                <span class="skill-level">{{ skill.level }}%</span>
-              </div>
-              <div class="skill-bar">
-                <div
-                  class="skill-fill"
-                  [style.width.%]="skill.level"
-                  [style.--delay]="skill.delay"
-                ></div>
-              </div>
-            </div>
-          </div>
-        </div>
+                <p class="hero-subtitle animate-on-scroll stagger-3">
+                  <span class="typed-text">Lead Front-End Developer</span>
+                </p>
 
-        <!-- Soft Skills -->
-        <div class="skill-category animate-on-scroll stagger-4">
-          <h3 class="category-title">
-            <ion-icon name="heart-outline"></ion-icon>
-            {{ lang === 'en' ? 'Soft Skills' : 'Habilidades Blandas' }}
-          </h3>
-          <div class="soft-skills-grid">
-            <div class="soft-skill" *ngFor="let skill of softSkills">
-              <ion-icon [name]="skill.icon"></ion-icon>
-              <span>{{ lang === 'en' ? skill.nameEn : skill.nameEs }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+                <p class="hero-description animate-on-scroll stagger-4">
+                  {{ lang === 'en' ? '10+ years crafting scalable architectures with
+                  Angular & TypeScript. Expert in building high-performance applications
+                  with cutting-edge technology.' : '10+ años creando arquitecturas
+                  escalables con Angular y TypeScript. Experto en aplicaciones de alto
+                  rendimiento con tecnología de vanguardia.' }}
+                </p>
 
-  <!-- Education Section -->
-  <section class="section education-section" id="education">
-    <div class="section-container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-tag"
-          >{{ lang === 'en' ? 'EDUCATION & CERTIFICATIONS' : 'FORMACIÓN Y CERTIFICACIONES' }}</span
-        >
-        <h2 class="section-title">
-          {{ lang === 'en' ? 'Academic Background & Certifications' : 'Formación Académica y Certificaciones' }}
-        </h2>
-      </div>
+                <div class="hero-stats animate-on-scroll stagger-5">
+                  <div class="stat">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label"
+                      >{{ lang === 'en' ? 'Years Experience' : 'Años de Experiencia'
+                      }}</span
+                      >
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                      <span class="stat-number">7+</span>
+                      <span class="stat-label"
+                        >{{ lang === 'en' ? 'Angular Specialist' : 'Especialista Angular'
+                        }}</span
+                        >
+                      </div>
+                      <div class="stat-divider"></div>
+                      <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label"
+                          >{{ lang === 'en' ? 'Security Compliance' : 'Seguridad Veracode'
+                          }}</span
+                          >
+                        </div>
+                      </div>
 
-      <div class="education-cards">
-        <div class="edu-card animate-on-scroll stagger-1">
-          <div class="edu-year">2011 — 2016</div>
-          <h3>
-            {{ lang === 'en' ? "Bachelor's Degree in Computer Systems
-            Engineering" : 'Ingeniería en Sistemas Computacionales' }}
-          </h3>
-          <p class="edu-school">
-            Instituto Tecnológico Superior de Huetamo Michoacán
-          </p>
-        </div>
-        <div class="edu-card animate-on-scroll stagger-2">
-          <div class="edu-year">
-            {{ lang === 'en' ? 'In Progress' : 'En Curso' }}
-          </div>
-          <h3>
-            {{ lang === 'en' ? "Master's in Artificial Intelligence" : 'Maestría
-            en Inteligencia Artificial' }}
-          </h3>
-          <p class="edu-school">
-            {{ lang === 'en' ? 'National Institute of México' : 'Instituto
-            Nacional de México' }}
-          </p>
-        </div>
-        <article class="edu-card certificate-card animate-on-scroll stagger-3">
-          <div class="edu-year">13 JUN 2026</div>
-          <h3>
-            {{ lang === 'en' ? 'Cambridge English B1 Preliminary' : 'Cambridge English Preliminary - Nivel B1' }}
-          </h3>
-          <p class="edu-school">
-            {{ lang === 'en' ? 'CEFR level B1 | Overall score 141' : 'Nivel MCER B1 | Puntuacion global 141' }}
-          </p>
-          <dl class="certificate-scores">
-            <div><dt>{{ lang === 'en' ? 'Reading' : 'Lectura' }}</dt><dd>147</dd></div>
-            <div><dt>{{ lang === 'en' ? 'Writing' : 'Escritura' }}</dt><dd>145</dd></div>
-            <div><dt>{{ lang === 'en' ? 'Listening' : 'Comprension auditiva' }}</dt><dd>121</dd></div>
-            <div><dt>{{ lang === 'en' ? 'Speaking' : 'Expresion oral' }}</dt><dd>151</dd></div>
-          </dl>
-          <a
-            class="certificate-link"
-            href="assets/certificado.png"
-            target="_blank"
-            rel="noopener noreferrer"
-            [attr.aria-label]="lang === 'en' ? 'Open Cambridge B1 certificate' : 'Abrir certificado Cambridge B1'"
-          >
-            <img
-              class="certificate-image"
-              src="assets/certificado.png"
-              [alt]="lang === 'en' ? 'Cambridge English certificate, CEFR B1' : 'Certificado Cambridge English, nivel MCER B1'"
-            />
-            <span>{{ lang === 'en' ? 'View certificate' : 'Ver certificado' }}</span>
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
+                      <div class="hero-cta animate-on-scroll stagger-6">
+                        <button class="btn-primary" (click)="scrollTo('experience')">
+                          {{ lang === 'en' ? 'View My Work' : 'Ver Mi Trabajo' }}
+                          <ion-icon name="arrow-forward-outline"></ion-icon>
+                        </button>
+                        <button class="btn-secondary" (click)="downloadPDF()">
+                          <ion-icon name="document-outline"></ion-icon>
+                          {{ lang === 'en' ? 'Download CV' : 'Descargar CV' }}
+                        </button>
+                      </div>
+                    </div>
 
-  <!-- Contact Section -->
-  <section class="section contact-section" id="contact">
-    <div class="section-container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-tag"
-          >{{ lang === 'en' ? 'CONTACT' : 'CONTACTO' }}</span
-        >
-        <h2 class="section-title">
-          {{ lang === 'en' ? "Let's work together" : 'Trabajemos juntos' }}
-        </h2>
-      </div>
+                    <div class="scroll-indicator animate-on-scroll stagger-6">
+                      <div class="mouse">
+                        <div class="wheel"></div>
+                      </div>
+                      <span
+                        >{{ lang === 'en' ? 'Scroll to explore' : 'Desliza para explorar'
+                        }}</span
+                        >
+                      </div>
+                    </section>
 
-      <div class="contact-grid animate-on-scroll stagger-1">
-        <a href="mailto:roberts.pineda.rcp@gmail.com" class="contact-card">
-          <div class="contact-icon">
-            <ion-icon name="mail-outline"></ion-icon>
-          </div>
-          <h4>Email</h4>
-          <p>roberts.pineda.rcp&#64;gmail.com</p>
-        </a>
+                    <!-- About Section -->
+                    <section class="section about-section" id="about">
+                      <div class="section-container">
+                        <div class="section-header animate-on-scroll">
+                          <span class="section-tag"
+                            >{{ lang === 'en' ? 'ABOUT ME' : 'SOBRE MÍ' }}</span
+                            >
+                            <h2 class="section-title">
+                              {{ lang === 'en' ? 'Building the future of web' : 'Construyendo el
+                              futuro de la web' }}
+                            </h2>
+                          </div>
 
-        <a href="tel:+527671065422" class="contact-card">
-          <div class="contact-icon">
-            <ion-icon name="call-outline"></ion-icon>
-          </div>
-          <h4>{{ lang === 'en' ? 'Phone' : 'Teléfono' }}</h4>
-          <p>+52 767 106 5422</p>
-        </a>
+                          <div class="about-grid">
+                            <div class="about-text animate-on-scroll stagger-1">
+                              <p class="about-lead">
+                                {{ lang === 'en' ? 'Lead Front-End Developer with 10+ years of
+                                experience in software development and 7+ years specializing in
+                                Angular and TypeScript.' : 'Desarrollador Front-End Lead con 10+
+                                años de experiencia en desarrollo de software y 7+ años
+                                especializado en Angular y TypeScript.' }}
+                              </p>
+                              <p>
+                                {{ lang === 'en' ? 'Expert in building scalable architectures with
+                                Angular v20, utilizing Signals and RxJS for high-performance
+                                reactivity. Proven track record leading distributed teams, achieving
+                                100% Veracode security compliance, and ensuring zero-downtime
+                                releases.' : 'Experto en construir arquitecturas escalables con
+                                Angular v20, utilizando Signals y RxJS para reactividad de alto
+                                rendimiento. Historial probado liderando equipos distribuidos,
+                                logrando 100% de cumplimiento de seguridad Veracode y asegurando
+                                releases sin downtime.' }}
+                              </p>
+                              <p>
+                                {{ lang === 'en' ? 'Dedicated to delivering high-quality web
+                                applications aligned with business growth and fast-paced release
+                                cycles.' : 'Dedicado a entregar aplicaciones web de alta calidad
+                                alineadas con el crecimiento del negocio y ciclos de liberación
+                                ágiles.' }}
+                              </p>
+                            </div>
 
-        <a
-          href="https://rocarlos2026.github.io/micv"
-          target="_blank"
-          class="contact-card"
-        >
-          <div class="contact-icon">
-            <ion-icon name="globe-outline"></ion-icon>
-          </div>
-          <h4>{{ lang === 'en' ? 'Website' : 'Sitio Web' }}</h4>
-          <p>rocarlos2026.github.io/micv</p>
-        </a>
-      </div>
+                            <div class="about-highlights animate-on-scroll stagger-2">
+                              <div class="highlight-card">
+                                <div class="highlight-icon">
+                                  <ion-icon name="shield-checkmark-outline"></ion-icon>
+                                </div>
+                                <h4>
+                                  {{ lang === 'en' ? 'Security First' : 'Seguridad Primero' }}
+                                </h4>
+                                <p>
+                                  {{ lang === 'en' ? '100% Veracode compliance' : '100% cumplimiento
+                                  Veracode' }}
+                                </p>
+                              </div>
+                              <div class="highlight-card">
+                                <div class="highlight-icon">
+                                  <ion-icon name="rocket-outline"></ion-icon>
+                                </div>
+                                <h4>{{ lang === 'en' ? 'Zero Downtime' : 'Cero Downtime' }}</h4>
+                                <p>
+                                  {{ lang === 'en' ? 'Seamless deployments' : 'Deploys sin
+                                  interrupciones' }}
+                                </p>
+                              </div>
+                              <div class="highlight-card">
+                                <div class="highlight-icon">
+                                  <ion-icon name="people-outline"></ion-icon>
+                                </div>
+                                <h4>{{ lang === 'en' ? 'Team Lead' : 'Líder de Equipo' }}</h4>
+                                <p>
+                                  {{ lang === 'en' ? 'Distributed teams' : 'Equipos distribuidos' }}
+                                </p>
+                              </div>
+                              <div class="highlight-card">
+                                <div class="highlight-icon">
+                                  <ion-icon name="layers-outline"></ion-icon>
+                                </div>
+                                <h4>{{ lang === 'en' ? 'Atomic Design' : 'Diseño Atómico' }}</h4>
+                                <p>
+                                  {{ lang === 'en' ? 'Scalable architecture' : 'Arquitectura
+                                  escalable' }}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </section>
 
-      <div class="download-section animate-on-scroll stagger-2">
-        <button class="btn-primary btn-large" (click)="downloadPDFEnglish()">
-          <ion-icon name="download-outline"></ion-icon>
-          {{ lang === 'en' ? 'Download CV (English)' : 'Descargar CV (Inglés)'
-          }}
-        </button>
-      </div>
-    </div>
-  </section>
+                      <!-- Experience Section -->
+                      <section class="section experience-section" id="experience">
+                        <div class="section-container">
+                          <div class="section-header animate-on-scroll">
+                            <span class="section-tag"
+                              >{{ lang === 'en' ? 'CAREER' : 'CARRERA' }}</span
+                              >
+                              <h2 class="section-title">
+                                {{ lang === 'en' ? 'Work Experience' : 'Experiencia Profesional' }}
+                              </h2>
+                            </div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-content">
-      <p>
-        {{ lang === 'en' ? 'Designed & Built by' : 'Diseñado y desarrollado por'
-        }} <strong>Roberto Carlos Pineda Tabarez</strong>
-      </p>
-      <p class="footer-tech">Angular v19 · Ionic 8 · TypeScript · SCSS</p>
-      <div class="footer-languages">
-        <span
-          >🇲🇽 {{ lang === 'en' ? 'Spanish - Native' : 'Español - Nativo'
-          }}</span
-        >
-        <span>🇺🇸 {{ lang === 'en' ? 'English - Cambridge B1' : 'Inglés - Cambridge B1' }}</span>
-      </div>
-    </div>
-  </footer>
-</ion-content>
+                            <div class="timeline">
+                              @for (exp of experiences; track exp; let i = $index) {
+                                <div
+                                  class="timeline-item animate-on-scroll"
+                                  [class]="'stagger-' + (i % 6 + 1)"
+                                  >
+                                  <div class="timeline-marker">
+                                    <div class="marker-dot"></div>
+                                    <div class="marker-line"></div>
+                                  </div>
+                                  <div class="timeline-card" (click)="navigateToDetail(exp.id)">
+                                    <div class="card-header">
+                                      <div class="card-period">
+                                        {{ lang === 'en' ? exp.periodEn : exp.period }}
+                                      </div>
+                                      @if (exp.logo) {
+                                        <div class="card-company-logo">
+                                          <img [src]="exp.logo" [alt]="exp.company" />
+                                        </div>
+                                      }
+                                    </div>
+                                    <h3 class="card-title">
+                                      {{ lang === 'en' ? exp.titleEn : exp.title }}
+                                    </h3>
+                                    <h4 class="card-company">{{ exp.company }}</h4>
+                                    <p class="card-description">
+                                      {{ lang === 'en' ? exp.descriptionEn : exp.description }}
+                                    </p>
+                                    <div class="card-tags">
+                                      @for (tag of exp.tags; track tag) {
+                                        <span class="tag">{{ tag }}</span>
+                                      }
+                                    </div>
+                                    <div class="card-arrow">
+                                      <ion-icon name="arrow-forward-outline"></ion-icon>
+                                    </div>
+                                  </div>
+                                </div>
+                              }
+                            </div>
+                          </div>
+                        </section>
+
+                        <!-- Skills Section -->
+                        <section class="section skills-section" id="skills">
+                          <div class="section-container">
+                            <div class="section-header animate-on-scroll">
+                              <span class="section-tag"
+                                >{{ lang === 'en' ? 'EXPERTISE' : 'EXPERTISE' }}</span
+                                >
+                                <h2 class="section-title">
+                                  {{ lang === 'en' ? 'Technical Skills' : 'Habilidades Técnicas' }}
+                                </h2>
+                              </div>
+
+                              <div class="skills-grid">
+                                <!-- Programming -->
+                                <div class="skill-category animate-on-scroll stagger-1">
+                                  <h3 class="category-title">
+                                    <ion-icon name="code-slash-outline"></ion-icon>
+                                    {{ lang === 'en' ? 'Languages & Frameworks' : 'Lenguajes y
+                                    Frameworks' }}
+                                  </h3>
+                                  <div class="skill-bars">
+                                    @for (skill of programmingSkills; track skill) {
+                                      <div class="skill-bar-item">
+                                        <div class="skill-info">
+                                          <span class="skill-name">{{ skill.name }}</span>
+                                          <span class="skill-level">{{ skill.level }}%</span>
+                                        </div>
+                                        <div class="skill-bar">
+                                          <div
+                                            class="skill-fill"
+                                            [style.width.%]="skill.level"
+                                            [style.--delay]="skill.delay"
+                                          ></div>
+                                        </div>
+                                      </div>
+                                    }
+                                  </div>
+                                </div>
+
+                                <!-- Tools -->
+                                <div class="skill-category animate-on-scroll stagger-2">
+                                  <h3 class="category-title">
+                                    <ion-icon name="construct-outline"></ion-icon>
+                                    {{ lang === 'en' ? 'Tools & Platforms' : 'Herramientas y
+                                    Plataformas' }}
+                                  </h3>
+                                  <div class="skill-bars">
+                                    @for (skill of toolsSkills; track skill) {
+                                      <div class="skill-bar-item">
+                                        <div class="skill-info">
+                                          <span class="skill-name">{{ skill.name }}</span>
+                                          <span class="skill-level">{{ skill.level }}%</span>
+                                        </div>
+                                        <div class="skill-bar">
+                                          <div
+                                            class="skill-fill"
+                                            [style.width.%]="skill.level"
+                                            [style.--delay]="skill.delay"
+                                          ></div>
+                                        </div>
+                                      </div>
+                                    }
+                                  </div>
+                                </div>
+
+                                <!-- Databases -->
+                                <div class="skill-category animate-on-scroll stagger-3">
+                                  <h3 class="category-title">
+                                    <ion-icon name="server-outline"></ion-icon>
+                                    {{ lang === 'en' ? 'Databases' : 'Bases de Datos' }}
+                                  </h3>
+                                  <div class="skill-bars">
+                                    @for (skill of databaseSkills; track skill) {
+                                      <div class="skill-bar-item">
+                                        <div class="skill-info">
+                                          <span class="skill-name">{{ skill.name }}</span>
+                                          <span class="skill-level">{{ skill.level }}%</span>
+                                        </div>
+                                        <div class="skill-bar">
+                                          <div
+                                            class="skill-fill"
+                                            [style.width.%]="skill.level"
+                                            [style.--delay]="skill.delay"
+                                          ></div>
+                                        </div>
+                                      </div>
+                                    }
+                                  </div>
+                                </div>
+
+                                <!-- Soft Skills -->
+                                <div class="skill-category animate-on-scroll stagger-4">
+                                  <h3 class="category-title">
+                                    <ion-icon name="heart-outline"></ion-icon>
+                                    {{ lang === 'en' ? 'Soft Skills' : 'Habilidades Blandas' }}
+                                  </h3>
+                                  <div class="soft-skills-grid">
+                                    @for (skill of softSkills; track skill) {
+                                      <div class="soft-skill">
+                                        <ion-icon [name]="skill.icon"></ion-icon>
+                                        <span>{{ lang === 'en' ? skill.nameEn : skill.nameEs }}</span>
+                                      </div>
+                                    }
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </section>
+
+                          <!-- Education Section -->
+                          <section class="section education-section" id="education">
+                            <div class="section-container">
+                              <div class="section-header animate-on-scroll">
+                                <span class="section-tag"
+                                  >{{ lang === 'en' ? 'EDUCATION & CERTIFICATIONS' : 'FORMACIÓN Y CERTIFICACIONES' }}</span
+                                  >
+                                  <h2 class="section-title">
+                                    {{ lang === 'en' ? 'Academic Background & Certifications' : 'Formación Académica y Certificaciones' }}
+                                  </h2>
+                                </div>
+
+                                <div class="education-cards">
+                                  <div class="edu-card animate-on-scroll stagger-1">
+                                    <div class="edu-year">2011 — 2016</div>
+                                    <h3>
+                                      {{ lang === 'en' ? "Bachelor's Degree in Computer Systems
+                                      Engineering" : 'Ingeniería en Sistemas Computacionales' }}
+                                    </h3>
+                                    <p class="edu-school">
+                                      Instituto Tecnológico Superior de Huetamo Michoacán
+                                    </p>
+                                  </div>
+                                  <div class="edu-card animate-on-scroll stagger-2">
+                                    <div class="edu-year">
+                                      {{ lang === 'en' ? 'In Progress' : 'En Curso' }}
+                                    </div>
+                                    <h3>
+                                      {{ lang === 'en' ? "Master's in Artificial Intelligence" : 'Maestría
+                                      en Inteligencia Artificial' }}
+                                    </h3>
+                                    <p class="edu-school">
+                                      {{ lang === 'en' ? 'National Institute of México' : 'Instituto
+                                      Nacional de México' }}
+                                    </p>
+                                  </div>
+                                  <article class="edu-card certificate-card animate-on-scroll stagger-3">
+                                    <div class="edu-year">13 JUN 2026</div>
+                                    <h3>
+                                      {{ lang === 'en' ? 'Cambridge English B1 Preliminary' : 'Cambridge English Preliminary - Nivel B1' }}
+                                    </h3>
+                                    <p class="edu-school">
+                                      {{ lang === 'en' ? 'CEFR level B1 | Overall score 141' : 'Nivel MCER B1 | Puntuacion global 141' }}
+                                    </p>
+                                    <dl class="certificate-scores">
+                                      <div><dt>{{ lang === 'en' ? 'Reading' : 'Lectura' }}</dt><dd>147</dd></div>
+                                      <div><dt>{{ lang === 'en' ? 'Writing' : 'Escritura' }}</dt><dd>145</dd></div>
+                                      <div><dt>{{ lang === 'en' ? 'Listening' : 'Comprension auditiva' }}</dt><dd>121</dd></div>
+                                      <div><dt>{{ lang === 'en' ? 'Speaking' : 'Expresion oral' }}</dt><dd>151</dd></div>
+                                    </dl>
+                                    <a
+                                      class="certificate-link"
+                                      href="assets/certificado.png"
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      [attr.aria-label]="lang === 'en' ? 'Open Cambridge B1 certificate' : 'Abrir certificado Cambridge B1'"
+                                      >
+                                      <img
+                                        class="certificate-image"
+                                        src="assets/certificado.png"
+                                        [alt]="lang === 'en' ? 'Cambridge English certificate, CEFR B1' : 'Certificado Cambridge English, nivel MCER B1'"
+                                        />
+                                        <span>{{ lang === 'en' ? 'View certificate' : 'Ver certificado' }}</span>
+                                      </a>
+                                    </article>
+                                  </div>
+                                </div>
+                              </section>
+
+                              <!-- Contact Section -->
+                              <section class="section contact-section" id="contact">
+                                <div class="section-container">
+                                  <div class="section-header animate-on-scroll">
+                                    <span class="section-tag"
+                                      >{{ lang === 'en' ? 'CONTACT' : 'CONTACTO' }}</span
+                                      >
+                                      <h2 class="section-title">
+                                        {{ lang === 'en' ? "Let's work together" : 'Trabajemos juntos' }}
+                                      </h2>
+                                    </div>
+
+                                    <div class="contact-grid animate-on-scroll stagger-1">
+                                      <a href="mailto:roberts.pineda.rcp@gmail.com" class="contact-card">
+                                        <div class="contact-icon">
+                                          <ion-icon name="mail-outline"></ion-icon>
+                                        </div>
+                                        <h4>Email</h4>
+                                        <p>roberts.pineda.rcp&#64;gmail.com</p>
+                                      </a>
+
+                                      <a href="tel:+527671065422" class="contact-card">
+                                        <div class="contact-icon">
+                                          <ion-icon name="call-outline"></ion-icon>
+                                        </div>
+                                        <h4>{{ lang === 'en' ? 'Phone' : 'Teléfono' }}</h4>
+                                        <p>+52 767 106 5422</p>
+                                      </a>
+
+                                      <a
+                                        href="https://rocarlos2026.github.io/micv"
+                                        target="_blank"
+                                        class="contact-card"
+                                        >
+                                        <div class="contact-icon">
+                                          <ion-icon name="globe-outline"></ion-icon>
+                                        </div>
+                                        <h4>{{ lang === 'en' ? 'Website' : 'Sitio Web' }}</h4>
+                                        <p>rocarlos2026.github.io/micv</p>
+                                      </a>
+                                    </div>
+
+                                    <div class="download-section animate-on-scroll stagger-2">
+                                      <button class="btn-primary btn-large" (click)="downloadPDFEnglish()">
+                                        <ion-icon name="download-outline"></ion-icon>
+                                        {{ lang === 'en' ? 'Download CV (English)' : 'Descargar CV (Inglés)'
+                                        }}
+                                      </button>
+                                    </div>
+                                  </div>
+                                </section>
+
+                                <!-- Footer -->
+                                <footer class="footer">
+                                  <div class="footer-content">
+                                    <p>
+                                      {{ lang === 'en' ? 'Designed & Built by' : 'Diseñado y desarrollado por'
+                                      }} <strong>Roberto Carlos Pineda Tabarez</strong>
+                                    </p>
+                                    <p class="footer-tech">Angular v22 · Ionic 9 · Capacitor 8 · TypeScript 6 · SCSS</p>
+                                    <div class="footer-languages">
+                                      <span
+                                        >🇲🇽 {{ lang === 'en' ? 'Spanish - Native' : 'Español - Nativo'
+                                        }}</span
+                                        >
+                                        <span>🇺🇸 {{ lang === 'en' ? 'English - Cambridge B1' : 'Inglés - Cambridge B1' }}</span>
+                                      </div>
+                                    </div>
+                                  </footer>
+                                </ion-content>

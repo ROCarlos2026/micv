@@ -6,16 +6,26 @@ import {
   query,
   stagger,
 } from '@angular/animations';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { EXPERIENCIAS } from 'src/app/data/experiencias.data';
-import { Experiencias } from 'src/app/interfaces/experiencia.interface';
+import { EXPERIENCIAS } from '../../data/experiencias.data';
+import { Experiencias } from '../../interfaces/experiencia.interface';
+import { addIcons } from 'ionicons';
+import {
+  arrowBackOutline,
+  businessOutline,
+  cashOutline,
+  checkmarkOutline,
+  documentTextOutline,
+  phonePortraitOutline,
+} from 'ionicons/icons';
 
 @Component({
   selector: 'app-experiencia-detalle',
   templateUrl: './experiencia-detalle.component.html',
   styleUrls: ['./experiencia-detalle.component.scss'],
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('fadeIn', [
       transition(':enter', [
@@ -53,7 +63,16 @@ export class ExperienciaDetalleComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-  ) {}
+  ) {
+    addIcons({
+      arrowBackOutline,
+      businessOutline,
+      cashOutline,
+      checkmarkOutline,
+      documentTextOutline,
+      phonePortraitOutline,
+    });
+  }
 
   ngOnInit() {
     this.experienciaId = this.route.snapshot.paramMap.get('id');

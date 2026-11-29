@@ -1,5 +1,11 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { IonicModule } from '@ionic/angular';
+import { IonContent, IonIcon, provideIonicAngular } from '@ionic/angular';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  provideRouter,
+} from '@angular/router';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
 import { ExperienciaDetalleComponent } from './experiencia-detalle.component';
 
@@ -10,7 +16,18 @@ describe('ExperienciaDetalleComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ExperienciaDetalleComponent ],
-      imports: [IonicModule.forRoot()]
+      imports: [IonContent, IonIcon],
+      providers: [
+        provideIonicAngular(),
+        provideRouter([]),
+        provideNoopAnimations(),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: { paramMap: convertToParamMap({ id: 'axa' }) },
+          },
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ExperienciaDetalleComponent);

@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IonicModule } from '@ionic/angular';
+import { IonContent, IonIcon, provideIonicAngular } from '@ionic/angular';
+import { provideRouter } from '@angular/router';
 
 import { HomePage } from './home.page';
 
@@ -10,7 +11,8 @@ describe('HomePage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [HomePage],
-      imports: [IonicModule.forRoot()]
+      imports: [IonContent, IonIcon],
+      providers: [provideIonicAngular(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomePage);

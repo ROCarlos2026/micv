@@ -1,10 +1,35 @@
-import { Component, OnInit, AfterViewInit, NgZone } from '@angular/core';
+import { Component, OnInit, AfterViewInit, NgZone, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
+import { addIcons } from 'ionicons';
+import {
+  accessibilityOutline,
+  arrowForwardOutline,
+  bulbOutline,
+  callOutline,
+  chatbubblesOutline,
+  codeSlashOutline,
+  constructOutline,
+  documentOutline,
+  documentTextOutline,
+  downloadOutline,
+  globeOutline,
+  heartOutline,
+  layersOutline,
+  mailOutline,
+  moonOutline,
+  peopleOutline,
+  rocketOutline,
+  serverOutline,
+  shieldCheckmarkOutline,
+  sunnyOutline,
+  timerOutline,
+} from 'ionicons/icons';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class HomePage implements OnInit, AfterViewInit {
@@ -167,7 +192,31 @@ export class HomePage implements OnInit, AfterViewInit {
   constructor(
     private router: Router,
     private ngZone: NgZone,
-  ) {}
+  ) {
+    addIcons({
+      accessibilityOutline,
+      arrowForwardOutline,
+      bulbOutline,
+      callOutline,
+      chatbubblesOutline,
+      codeSlashOutline,
+      constructOutline,
+      documentOutline,
+      documentTextOutline,
+      downloadOutline,
+      globeOutline,
+      heartOutline,
+      layersOutline,
+      mailOutline,
+      moonOutline,
+      peopleOutline,
+      rocketOutline,
+      serverOutline,
+      shieldCheckmarkOutline,
+      sunnyOutline,
+      timerOutline,
+    });
+  }
 
   ngOnInit() {
     // Detect browser language, default to Spanish
