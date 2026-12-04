@@ -386,61 +386,149 @@
                                   </h2>
                                 </div>
 
-                                <div class="education-cards">
-                                  <div class="edu-card animate-on-scroll stagger-1">
-                                    <div class="edu-year">2011 — 2016</div>
-                                    <h3>
-                                      {{ lang === 'en' ? "Bachelor's Degree in Computer Systems
-                                      Engineering" : 'Ingeniería en Sistemas Computacionales' }}
-                                    </h3>
-                                    <p class="edu-school">
-                                      Instituto Tecnológico Superior de Huetamo Michoacán
-                                    </p>
-                                  </div>
-                                  <div class="edu-card animate-on-scroll stagger-2">
-                                    <div class="edu-year">
-                                      {{ lang === 'en' ? 'In Progress' : 'En Curso' }}
+                                <div
+                                  class="education-carousel"
+                                  role="region"
+                                  aria-roledescription="carousel"
+                                  [attr.aria-label]="lang === 'en' ? 'Education and certifications' : 'Formación académica y certificaciones'"
+                                >
+                                  <div class="education-carousel-controls">
+                                    <div class="education-carousel-overview">
+                                      <span class="education-carousel-hint">
+                                        {{ lang === 'en' ? 'Drag to explore' : 'Desliza para recorrer' }}
+                                      </span>
+                                      <div class="education-carousel-progress" aria-hidden="true">
+                                        <span [class.active]="currentEducationSlide === 0"></span>
+                                        <span [class.active]="currentEducationSlide === 1"></span>
+                                        <span [class.active]="currentEducationSlide === 2"></span>
+                                      </div>
+                                      <span class="education-carousel-status" aria-live="polite">
+                                        {{ lang === 'en' ? 'Slide' : 'Tarjeta' }}
+                                        <strong>{{ currentEducationSlide + 1 }}</strong>
+                                        <span>/ 3</span>
+                                      </span>
                                     </div>
-                                    <h3>
-                                      {{ lang === 'en' ? "Master's in Artificial Intelligence" : 'Maestría
-                                      en Inteligencia Artificial' }}
-                                    </h3>
-                                    <p class="edu-school">
-                                      {{ lang === 'en' ? 'National Institute of México' : 'Instituto
-                                      Nacional de México' }}
-                                    </p>
-                                  </div>
-                                  <article class="edu-card certificate-card animate-on-scroll stagger-3">
-                                    <div class="edu-year">13 JUN 2026</div>
-                                    <h3>
-                                      {{ lang === 'en' ? 'Cambridge English B1 Preliminary' : 'Cambridge English Preliminary - Nivel B1' }}
-                                    </h3>
-                                    <p class="edu-school">
-                                      {{ lang === 'en' ? 'CEFR level B1 | Overall score 141' : 'Nivel MCER B1 | Puntuacion global 141' }}
-                                    </p>
-                                    <dl class="certificate-scores">
-                                      <div><dt>{{ lang === 'en' ? 'Reading' : 'Lectura' }}</dt><dd>147</dd></div>
-                                      <div><dt>{{ lang === 'en' ? 'Writing' : 'Escritura' }}</dt><dd>145</dd></div>
-                                      <div><dt>{{ lang === 'en' ? 'Listening' : 'Comprension auditiva' }}</dt><dd>121</dd></div>
-                                      <div><dt>{{ lang === 'en' ? 'Speaking' : 'Expresion oral' }}</dt><dd>151</dd></div>
-                                    </dl>
-                                    <a
-                                      class="certificate-link"
-                                      href="assets/certificado.png"
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      [attr.aria-label]="lang === 'en' ? 'Open Cambridge B1 certificate' : 'Abrir certificado Cambridge B1'"
+                                    <div class="education-carousel-buttons">
+                                      <button
+                                        type="button"
+                                        class="education-carousel-button"
+                                        aria-controls="education-carousel-track"
+                                        [disabled]="!canScrollEducationBack"
+                                        [attr.aria-label]="lang === 'en' ? 'Previous education cards' : 'Tarjetas anteriores'"
+                                        (click)="scrollEducationCarousel(-1)"
                                       >
-                                      <img
-                                        class="certificate-image"
-                                        src="assets/certificado.png"
-                                        [alt]="lang === 'en' ? 'Cambridge English certificate, CEFR B1' : 'Certificado Cambridge English, nivel MCER B1'"
+                                        <span aria-hidden="true">&larr;</span>
+                                        <span>{{ lang === 'en' ? 'Previous' : 'Anterior' }}</span>
+                                      </button>
+                                      <button
+                                        type="button"
+                                        class="education-carousel-button"
+                                        aria-controls="education-carousel-track"
+                                        [disabled]="!canScrollEducationForward"
+                                        [attr.aria-label]="lang === 'en' ? 'Next education cards' : 'Tarjetas siguientes'"
+                                        (click)="scrollEducationCarousel(1)"
+                                      >
+                                        <span>{{ lang === 'en' ? 'Next' : 'Siguiente' }}</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                      </button>
+                                    </div>
+                                  </div>
+
+                                  <div
+                                    #educationCarousel
+                                    id="education-carousel-track"
+                                    class="education-cards"
+                                    role="group"
+                                    tabindex="0"
+                                    [attr.aria-label]="lang === 'en' ? 'Education slides' : 'Tarjetas de formación'"
+                                    (scroll)="updateEducationCarouselControls()"
+                                  >
+                                    <div
+                                      class="edu-card animate-on-scroll stagger-1"
+                                      role="group"
+                                      aria-roledescription="slide"
+                                      [attr.aria-label]="lang === 'en' ? 'Slide 1 of 3' : 'Diapositiva 1 de 3'"
+                                    >
+                                      <div class="edu-image-frame">
+                                        <img
+                                          class="edu-image"
+                                          src="assets/logo_ITSH.png"
+                                          [alt]="lang === 'en' ? 'Instituto Tecnológico Superior de Huetamo Michoacán logo' : 'Logotipo del Instituto Tecnológico Superior de Huetamo Michoacán'"
                                         />
-                                        <span>{{ lang === 'en' ? 'View certificate' : 'Ver certificado' }}</span>
-                                      </a>
+                                      </div>
+                                      <div class="edu-year">2011 — 2016</div>
+                                      <h3>
+                                        {{ lang === 'en' ? "Bachelor's Degree in Computer Systems
+                                        Engineering" : 'Ingeniería en Sistemas Computacionales' }}
+                                      </h3>
+                                      <p class="edu-school">
+                                        Instituto Tecnológico Superior de Huetamo Michoacán
+                                      </p>
+                                    </div>
+                                    <div
+                                      class="edu-card animate-on-scroll stagger-2"
+                                      role="group"
+                                      aria-roledescription="slide"
+                                      [attr.aria-label]="lang === 'en' ? 'Slide 2 of 3' : 'Diapositiva 2 de 3'"
+                                    >
+                                      <div class="edu-image-frame">
+                                        <img
+                                          class="edu-image"
+                                          src="assets/Maestria_IA.png"
+                                          [alt]="lang === 'en' ? 'TecNM Virtual Artificial Intelligence master’s program logo' : 'Logotipos de TecNM Virtual y de la Maestría en Inteligencia Artificial'"
+                                        />
+                                      </div>
+                                      <div class="edu-year">
+                                        {{ lang === 'en' ? 'In Progress' : 'En Curso' }}
+                                      </div>
+                                      <h3>
+                                        {{ lang === 'en' ? "Master's in Artificial Intelligence" : 'Maestría
+                                        en Inteligencia Artificial' }}
+                                      </h3>
+                                      <p class="edu-school">
+                                        {{ lang === 'en' ? 'National Institute of México' : 'Instituto
+                                        Nacional de México' }}
+                                      </p>
+                                    </div>
+                                    <article
+                                      class="edu-card certificate-card animate-on-scroll stagger-3"
+                                      role="group"
+                                      aria-roledescription="slide"
+                                      [attr.aria-label]="lang === 'en' ? 'Slide 3 of 3' : 'Diapositiva 3 de 3'"
+                                    >
+                                      <div class="edu-image-frame">
+                                        <a
+                                          class="certificate-link"
+                                          href="assets/certificado.png"
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          [attr.aria-label]="lang === 'en' ? 'Open Cambridge B1 certificate' : 'Abrir certificado Cambridge B1'"
+                                        >
+                                          <img
+                                            class="edu-image certificate-image"
+                                            src="assets/certificado.png"
+                                            [alt]="lang === 'en' ? 'Cambridge English certificate, CEFR B1' : 'Certificado Cambridge English, nivel MCER B1'"
+                                          />
+                                          <span>{{ lang === 'en' ? 'View certificate' : 'Ver certificado' }}</span>
+                                        </a>
+                                      </div>
+                                      <div class="edu-year">13 JUN 2026</div>
+                                      <h3>
+                                        {{ lang === 'en' ? 'Cambridge English B1 Preliminary' : 'Cambridge English Preliminary - Nivel B1' }}
+                                      </h3>
+                                      <p class="edu-school">
+                                        {{ lang === 'en' ? 'CEFR level B1 | Overall score 141' : 'Nivel MCER B1 | Puntuacion global 141' }}
+                                      </p>
+                                      <dl class="certificate-scores">
+                                        <div><dt>{{ lang === 'en' ? 'Reading' : 'Lectura' }}</dt><dd>147</dd></div>
+                                        <div><dt>{{ lang === 'en' ? 'Writing' : 'Escritura' }}</dt><dd>145</dd></div>
+                                        <div><dt>{{ lang === 'en' ? 'Listening' : 'Comprension auditiva' }}</dt><dd>121</dd></div>
+                                        <div><dt>{{ lang === 'en' ? 'Speaking' : 'Expresion oral' }}</dt><dd>151</dd></div>
+                                      </dl>
                                     </article>
                                   </div>
                                 </div>
+                              </div>
                               </section>
 
                               <!-- Contact Section -->

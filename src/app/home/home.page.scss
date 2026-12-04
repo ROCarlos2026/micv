@@ -769,18 +769,149 @@
 }
 
 // ============ EDUCATION SECTION ============
+.education-carousel {
+  position: relative;
+}
+
+.education-carousel-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.education-carousel-overview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.education-carousel-hint {
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.education-carousel-progress {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  span {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--color-border);
+    transition:
+      width var(--transition-base),
+      background-color var(--transition-base);
+
+    &.active {
+      width: 20px;
+      background: var(--color-accent);
+    }
+  }
+}
+
+.education-carousel-status {
+  color: var(--color-text-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  strong {
+    color: var(--color-accent);
+  }
+
+  span {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+  }
+}
+
+.education-carousel-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.education-carousel-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 116px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+
+  &:first-child:not(:disabled) {
+    background: var(--color-surface);
+    color: var(--color-accent);
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--color-accent);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
 .education-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--space-xl);
+  display: flex;
+  gap: var(--space-lg);
+  overflow-x: auto;
+  padding: 8px 4px var(--space-lg);
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }
 
 .edu-card {
-  padding: var(--space-xl);
+  flex: 0 0 min(42%, 420px);
+  min-width: 0;
+  padding: var(--space-lg);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   transition: all var(--transition-base);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 
   &:hover {
     transform: translateY(-4px);
@@ -798,7 +929,7 @@
 
   h3 {
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--color-text-primary);
     margin-bottom: var(--space-sm);
@@ -810,10 +941,109 @@
   }
 }
 
+.edu-image-frame {
+  position: relative;
+  display: block;
+  flex: 0 0 140px;
+  width: 100%;
+  height: 140px;
+  margin-bottom: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  overflow: hidden;
+}
+
+.edu-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  object-fit: contain;
+  object-position: center;
+}
+
 .certificate-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .education-carousel-controls,
+  .education-cards {
+    max-width: 860px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .edu-card {
+    flex-basis: min(36%, 300px);
+    padding: var(--space-md);
+  }
+}
+
+@media (min-width: 1440px) {
+  .education-carousel-controls,
+  .education-cards {
+    max-width: 760px;
+  }
+
+  .edu-card {
+    flex-basis: min(36%, 280px);
+  }
+}
+
+@media (max-width: 768px) {
+  .edu-card {
+    flex-basis: min(82%, 310px);
+    padding: var(--space-md);
+  }
+
+  .education-carousel-controls {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .education-carousel-overview {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .education-carousel-buttons {
+    width: 100%;
+  }
+
+  .education-carousel-button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education-cards {
+    scroll-behavior: auto;
+  }
+
+  .edu-card {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+
+  .education-carousel-button {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+
+  .education-carousel-progress span {
+    transition: none;
+  }
 }
 
 .certificate-scores {
@@ -838,26 +1068,30 @@
 }
 
 .certificate-link {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-sm);
-  width: 100%;
-  margin-top: auto;
-  color: var(--color-accent);
-  font-size: 0.85rem;
-  font-weight: 600;
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: white;
   text-decoration: none;
 }
 
-.certificate-image {
-  display: block;
-  width: 100%;
-  height: 180px;
-  padding: 8px;
-  border: 1px solid var(--color-border);
+.certificate-link span {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  padding: 6px;
   border-radius: var(--radius-md);
-  background: #fff;
-  object-fit: contain;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color var(--transition-fast);
+}
+
+.certificate-link:hover span {
+  background: var(--color-accent-dark);
 }
 
 // ============ CONTACT SECTION ============
@@ -1045,10 +1279,6 @@
   }
 
   .about-highlights {
-    grid-template-columns: 1fr;
-  }
-
-  .education-cards {
     grid-template-columns: 1fr;
   }
 

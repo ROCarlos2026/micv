@@ -1,4 +1,12 @@
-import { Component, OnInit, AfterViewInit, NgZone, ChangeDetectionStrategy } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  NgZone,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { addIcons } from 'ionicons';
 import {
@@ -33,9 +41,14 @@ import {
   standalone: false,
 })
 export class HomePage implements OnInit, AfterViewInit {
+  @ViewChild('educationCarousel') educationCarousel!: ElementRef<HTMLElement>;
+
   lang: 'en' | 'es' = 'es';
   darkMode = false;
   showNav = false;
+  currentEducationSlide = 0;
+  canScrollEducationBack = false;
+  canScrollEducationForward = true;
 
   experiences = [
     {
@@ -50,7 +63,7 @@ export class HomePage implements OnInit, AfterViewInit {
       descriptionEn:
         'Configured and launched Angular v20 project using Atomic Design architecture for scalable front-end application structure.',
       tags: ['Angular v20', 'TypeScript', 'Signals', 'RxJS', 'Nginx'],
-      logo: 'assets/minsait-logo.png',
+      logo: 'assets/empresas/telcel.png',
     },
     {
       id: 'santander-loyalty',
@@ -239,6 +252,36 @@ export class HomePage implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     this.setupScrollAnimations();
+  }
+
+  scrollEducationCarousel(direction: -1 | 1) {
+    const carousel = this.educationCarousel.nativeElement;
+    const activeCard = carousel.children[this.currentEducationSlide];
+    if (!(activeCard instanceof HTMLElement)) {
+      return;
+    }
+
+    const gap = Number.parseFloat(getComputedStyle(carousel).columnGap) || 0;
+    carousel.scrollBy({
+      left: direction * (activeCard.offsetWidth + gap),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+    });
+  }
+
+  updateEducationCarouselControls() {
+    const carousel = this.educationCarousel.nativeElement;
+    this.canScrollEducationBack = carousel.scrollLeft > 1;
+    this.canScrollEducationForward =
+      carousel.scrollLeft + carousel.clientWidth < carousel.scrollWidth - 1;
+
+    const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+    const slideCount = carousel.children.length;
+    if (maxScroll > 0 && slideCount > 1) {
+      const progress = Math.min(1, Math.max(0, carousel.scrollLeft / maxScroll));
+      this.currentEducationSlide = Math.round(progress * (slideCount - 1));
+    }
   }
 
   setupScrollAnimations() {
