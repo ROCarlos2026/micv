@@ -77,7 +77,7 @@ export class HomePage implements OnInit, AfterViewInit {
       descriptionEn:
         "Configured and launched Angular v18 project, integrating Santander's UI FLAME and third-party libraries for date handling, filtering, pagination, and search.",
       tags: ['Angular v18', 'UI FLAME', 'TypeScript', 'RxJS', 'Figma'],
-      logo: 'assets/empresas/santander.png',
+      logo: 'assets/empresas/minsait.jpg',
     },
     {
       id: 'cibanco',
