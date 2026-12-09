@@ -139,7 +139,7 @@ export class HomePage implements OnInit, AfterViewInit {
       descriptionEn:
         'Integrated Bootstrap v5.2.3, RxJS, DataTables, Moment and FileSaver for large datasets and file handling.',
       tags: ['Angular 7', 'Jasmine/Karma', 'Tealium', 'RxJS'],
-      logo: 'assets/empresas/santander.png',
+      logo: 'assets/empresas/GFT.png',
     },
   ];
 
