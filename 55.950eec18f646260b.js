@@ -316,7 +316,7 @@ class HomePage {
       description: 'Configuración y lanzamiento de proyecto Angular v18, integrando UI FLAME de Santander y librerías de terceros para manejo de fechas, filtrado, paginación y búsqueda.',
       descriptionEn: "Configured and launched Angular v18 project, integrating Santander's UI FLAME and third-party libraries for date handling, filtering, pagination, and search.",
       tags: ['Angular v18', 'UI FLAME', 'TypeScript', 'RxJS', 'Figma'],
-      logo: 'assets/empresas/santander.png'
+      logo: 'assets/empresas/minsait.jpg'
     }, {
       id: 'cibanco',
       period: '12/2023 — 08/2024',
@@ -360,7 +360,7 @@ class HomePage {
       description: 'Integración de Bootstrap v5.2.3, RxJS, DataTables, Moment y FileSaver para manejo de grandes conjuntos de datos.',
       descriptionEn: 'Integrated Bootstrap v5.2.3, RxJS, DataTables, Moment and FileSaver for large datasets and file handling.',
       tags: ['Angular 7', 'Jasmine/Karma', 'Tealium', 'RxJS'],
-      logo: 'assets/empresas/santander.png'
+      logo: 'assets/empresas/GFT.png'
     }];
     this.programmingSkills = [{
       name: 'Angular',
@@ -6430,4 +6430,4 @@ class ReactiveFormsModule {
 /***/ }
 
 }]);
-//# sourceMappingURL=55.c278a47149e48b60.js.map
+//# sourceMappingURL=55.950eec18f646260b.js.map
